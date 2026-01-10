@@ -1,8 +1,24 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 import { Download, AlertTriangle, CheckCircle, Info, Clock } from 'lucide-react';
+import gsap from 'gsap';
 
 const ResultsDisplay = ({ results, onDownloadReport }) => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (results && containerRef.current) {
+      const ctx = gsap.context(() => {
+        gsap.from(".result-card", {
+          y: 20,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power3.out"
+        });
+      }, containerRef);
+      return () => ctx.revert();
+    }
+  }, [results]);
+
   if (!results) return null;
 
   const getTumorInfo = (prediction) => {
@@ -59,12 +75,7 @@ const ResultsDisplay = ({ results, onDownloadReport }) => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="result-card space-y-6"
-    >
+    <div ref={containerRef} className="result-card space-y-6 opacity-1">
       {/* Main Result */}
       <div className={`p-6 rounded-xl bg-gradient-to-r ${getSeverityColor(tumorInfo.severity)} text-white`}>
         <div className="flex items-center space-x-3">
@@ -102,7 +113,7 @@ const ResultsDisplay = ({ results, onDownloadReport }) => {
           <div className="space-y-1 text-sm">
             <p className="flex items-center space-x-1">
               <Clock className="h-4 w-4" />
-              <span className="font-medium">Analyzed:</span> 
+              <span className="font-medium">Analyzed:</span>
               <span>{new Date(results.timestamp).toLocaleString()}</span>
             </p>
             <p><span className="font-medium">Session:</span> {results.session_id}</p>
@@ -117,7 +128,7 @@ const ResultsDisplay = ({ results, onDownloadReport }) => {
           {Object.entries(results.probabilities || {}).map(([type, probability]) => {
             const info = getTumorInfo(type);
             const percentage = (probability * 100).toFixed(1);
-            
+
             return (
               <div key={type} className="space-y-1">
                 <div className="flex justify-between text-sm">
@@ -162,13 +173,13 @@ const ResultsDisplay = ({ results, onDownloadReport }) => {
           <div className="text-sm">
             <p className="font-medium text-yellow-900">Important Disclaimer</p>
             <p className="text-yellow-800 mt-1">
-              This AI analysis is for screening purposes only and should not replace professional medical diagnosis. 
+              This AI analysis is for screening purposes only and should not replace professional medical diagnosis.
               Please consult with a qualified healthcare professional for proper medical evaluation and treatment.
             </p>
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,9 +1,79 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 import { Brain, Target, Users, Award, TrendingUp, Shield } from 'lucide-react';
 import Chatbot from '../components/Chatbot';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero Section
+      gsap.from(".hero-content", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+      });
+
+      // Stats Grid
+      gsap.from(".stat-card", {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".stats-grid",
+          start: "top 80%"
+        }
+      });
+
+      // Tech Section
+      gsap.from(".tech-content", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".tech-section",
+          start: "top 75%"
+        }
+      });
+
+      // Tumor Types
+      gsap.from(".tumor-card", {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".tumor-types-grid",
+          start: "top 80%"
+        }
+      });
+
+      // Privacy Section
+      gsap.from(".privacy-section", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".privacy-section",
+          start: "top 80%"
+        }
+      });
+
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const stats = [
     { icon: Target, label: 'Accuracy Rate', value: '97.5%', color: 'blue' },
     { icon: Users, label: 'Scans Analyzed', value: '10,000+', color: 'green' },
@@ -51,16 +121,11 @@ const About = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
       {/* Hero Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
+          <div className="hero-content opacity-0 text-center mb-16">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mb-6">
               <Brain className="h-8 w-8 text-white" />
             </div>
@@ -71,22 +136,17 @@ const About = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Cutting-edge artificial intelligence technology that revolutionizes brain tumor detection 
+              Cutting-edge artificial intelligence technology that revolutionizes brain tumor detection
               through advanced deep learning and medical imaging analysis.
             </p>
-          </motion.div>
+          </div>
 
           {/* Stats Grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
-          >
+          <div className="stats-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {stats.map((stat, index) => {
               const colors = getColorClasses(stat.color);
               return (
-                <div key={index} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <div key={index} className="stat-card opacity-0 bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                   <div className={`w-12 h-12 ${colors.bg} rounded-lg flex items-center justify-center mb-4`}>
                     <stat.icon className={`h-6 w-6 ${colors.text}`} />
                   </div>
@@ -95,18 +155,14 @@ const About = () => {
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Technology Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="tech-section py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
+          <div className="tech-content opacity-0">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Advanced Technology</h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
@@ -119,7 +175,7 @@ const About = () => {
                 <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-100">
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">VGG16 Architecture</h3>
                   <p className="text-gray-700 mb-4">
-                    Built on the proven VGG16 convolutional neural network architecture, 
+                    Built on the proven VGG16 convolutional neural network architecture,
                     pre-trained on millions of images and fine-tuned for medical imaging.
                   </p>
                   <ul className="text-sm text-gray-600 space-y-1">
@@ -132,7 +188,7 @@ const About = () => {
                 <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-100">
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">AI-Powered Reports</h3>
                   <p className="text-gray-700 mb-4">
-                    Automated medical report generation using advanced language models 
+                    Automated medical report generation using advanced language models
                     that provide detailed analysis and recommendations.
                   </p>
                   <ul className="text-sm text-gray-600 space-y-1">
@@ -185,18 +241,14 @@ const About = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Tumor Types Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
+          <div className="tumor-types-grid">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Detection Classifications</h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
@@ -208,12 +260,9 @@ const About = () => {
               {tumorTypes.map((type, index) => {
                 const colors = getColorClasses(type.color);
                 return (
-                  <motion.div
+                  <div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
-                    className={`p-6 bg-white rounded-lg border-2 ${colors.border} hover:shadow-md transition-shadow`}
+                    className={`tumor-card opacity-0 p-6 bg-white rounded-lg border-2 ${colors.border} hover:shadow-md transition-shadow`}
                   >
                     <div className="flex items-start space-x-4">
                       <div className={`w-3 h-3 rounded-full ${colors.bg} border-2 ${colors.border} mt-2 flex-shrink-0`}></div>
@@ -230,32 +279,27 @@ const About = () => {
                         </ul>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Security & Privacy Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="privacy-section opacity-0 py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="text-center"
-          >
+          <div className="text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-6">
               <Shield className="h-8 w-8 text-green-600" />
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Privacy & Security</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Your medical data privacy and security are our top priorities. We implement industry-leading 
+              Your medical data privacy and security are our top priorities. We implement industry-leading
               security measures to protect your sensitive information.
             </p>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="p-6 bg-white rounded-lg border border-gray-200">
                 <h3 className="font-semibold text-gray-900 mb-2">Data Encryption</h3>
@@ -270,7 +314,7 @@ const About = () => {
                 <p className="text-gray-600 text-sm">Built with healthcare privacy regulations and compliance standards in mind</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
