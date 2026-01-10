@@ -19,16 +19,15 @@ const Home = () => {
 
   const containerRef = useRef(null);
 
-  // Re-run animation when results appear
   useEffect(() => {
     if (results) {
-      // Results appeared, you can add custom handling here if needed
+      // Optional animation hook
     }
   }, [results]);
 
   const handleImageSelect = (file) => {
     setSelectedImage(file);
-    setResults(null); // Clear previous results
+    setResults(null);
   };
 
   const handleImageClear = () => {
@@ -38,7 +37,7 @@ const Home = () => {
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value
     }));
@@ -58,12 +57,14 @@ const Home = () => {
     setIsLoading(true);
 
     try {
-      const analysisResult = await apiService.analyzeBrainScan(selectedImage, formData);
+      const analysisResult = await apiService.analyzeBrainScan(
+        selectedImage,
+        formData
+      );
       setResults(analysisResult);
       toast.success('Analysis completed successfully!');
     } catch (error) {
-      console.error('Analysis error:', error);
-      toast.error('Failed to analyze the scan. Please try again.');
+      toast.error('Failed to analyze the scan.');
     } finally {
       setIsLoading(false);
     }
@@ -74,8 +75,7 @@ const Home = () => {
       await apiService.downloadReport(filename);
       toast.success('Report downloaded successfully!');
     } catch (error) {
-      console.error('Download error:', error);
-      toast.error('Failed to download report. Please try again.');
+      toast.error('Failed to download report.');
     }
   };
 
@@ -95,7 +95,7 @@ const Home = () => {
     {
       icon: Activity,
       title: 'Medical Reports',
-      description: 'Comprehensive PDF reports with AI-generated insights and recommendations',
+      description: 'Comprehensive PDF reports with AI-generated insights',
       color: 'purple'
     },
     {
@@ -106,168 +106,107 @@ const Home = () => {
     }
   ];
 
-  const getIconColor = (color) => {
-    const colors = {
+  const getIconColor = (color) =>
+    ({
       blue: 'text-blue-400',
       green: 'text-green-400',
       purple: 'text-purple-400',
       orange: 'text-orange-400'
-    };
-    return colors[color] || 'text-slate-400';
-  };
+    }[color] || 'text-slate-400');
 
-  const getBgColor = (color) => {
-    const colors = {
+  const getBgColor = (color) =>
+    ({
       blue: 'bg-blue-500/20',
       green: 'bg-green-500/20',
       purple: 'bg-purple-500/20',
       orange: 'bg-orange-500/20'
-    };
-    return colors[color] || 'bg-slate-500/20';
-  };
+    }[color] || 'bg-slate-500/20');
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-      {/* Hero Section */}
-    return (
-      <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-          <div className="hero-content animate-fadeInUp text-center mb-16">
-            <div className="inline-block mb-6 animate-float">
-              <div className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm font-medium">
-                ✨ Advanced AI-Powered Detection
-              </div>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight" style={{ fontFamily: "'Space Grotesk'" }}>
-              <span className="gradient-text">AI-Powered</span>
-              <br />
-              <span className="text-slate-100">Brain Tumor Detection</span>
-            </h1>
-            <p className="text-xl text-slate-400 max-w-3xl mx-auto mb-8 leading-relaxed">
-              Advanced deep learning technology for accurate MRI brain scan analysis.
-              Get instant results with comprehensive medical reports and AI-powered insights.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary px-8 py-4 rounded-lg font-semibold">
-                Start Analysis
-              </button>
-              <button className="px-8 py-4 rounded-lg font-semibold border border-slate-600 text-slate-300 hover:bg-slate-800/50 transition-all duration-300">
-                Learn More
-              </button>
+    <div
+      ref={containerRef}
+      className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"
+    >
+      {/* HERO SECTION */}
+      <section className="py-24 px-4 text-center">
+        <div className="mb-16">
+          <div className="inline-block mb-6">
+            <div className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm">
+              ✨ Advanced AI-Powered Detection
             </div>
           </div>
 
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 stagger">
-            {features.map((feature, index) => (
-              <div key={index} className="feature-card card-dark p-8 group">
-                <div className={`w-14 h-14 ${getBgColor(feature.color)} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <feature.icon className={`h-7 w-7 ${getIconColor(feature.color)}`} />
-                </div>
-                <h3 className="font-black text-slate-100 mb-3 text-lg" style={{ fontFamily: "'Space Grotesk'" }}>{feature.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          <h1 className="text-5xl md:text-7xl font-black mb-6">
+            <span className="gradient-text">AI-Powered</span>
+            <br />
+            <span className="text-slate-100">Brain Tumor Detection</span>
+          </h1>
+
+          <p className="text-xl text-slate-400 max-w-3xl mx-auto mb-8">
+            Advanced deep learning technology for accurate MRI brain scan analysis.
+          </p>
         </div>
-      </section>
 
-      {/* Main Analysis Section */}
-      <section className="analysis-section py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-blue-900/5 to-transparent">
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-12">
-            {/* Analysis Steps */}
-            {!results && (
-              <>
-                <div className="animate-fadeInUp text-center mb-12">
-                  <h2 className="text-4xl font-black text-slate-100 mb-4" style={{ fontFamily: "'Space Grotesk'" }}>Start Your Analysis</h2>
-                  <p className="text-slate-400 text-lg">Upload an MRI scan and provide patient information to begin</p>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                  {/* Image Upload */}
-                  <div className="space-y-4 animate-slideInLeft">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold">1</div>
-                      <h3 className="text-2xl font-bold text-slate-100" style={{ fontFamily: "'Space Grotesk'" }}>Upload MRI Scan</h3>
-                    </div>
-                    <ImageUpload
-                      onImageSelect={handleImageSelect}
-                      selectedImage={selectedImage}
-                      onClear={handleImageClear}
-                    />
-                  </div>
-
-                  {/* Patient Form */}
-                  <div className="space-y-4 animate-slideInRight">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-lg bg-purple-500/20 text-purple-400 font-bold">2</div>
-                      <h3 className="text-2xl font-bold text-slate-100" style={{ fontFamily: "'Space Grotesk'" }}>Patient Information</h3>
-                    </div>
-                    <div className="card-dark p-8">
-                      <PatientForm
-                        formData={formData}
-                        onChange={handleFormChange}
-                        onSubmit={handleAnalyze}
-                        isLoading={isLoading}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </>
-            )}
-
-            {/* Results */}
-            {results && (
-              <div className="results-container animate-scaleIn space-y-6">
-                <div className="text-center">
-                  <h2 className="text-4xl font-black text-slate-100 mb-4" style={{ fontFamily: "'Space Grotesk'" }}>Analysis Results</h2>
-                  <p className="text-slate-400 text-lg">AI-powered analysis of the brain MRI scan</p>
-                </div>
-
-                <ResultsDisplay
-                  results={results}
-                  onDownloadReport={handleDownloadReport}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature, index) => (
+            <div key={index} className="card-dark p-8">
+              <div
+                className={`w-14 h-14 ${getBgColor(
+                  feature.color
+                )} rounded-xl flex items-center justify-center mb-6`}
+              >
+                <feature.icon
+                  className={`h-7 w-7 ${getIconColor(feature.color)}`}
                 />
-
-                {/* Start New Analysis Button */}
-                <div className="text-center pt-10">
-                  <button
-                    onClick={() => {
-                      setResults(null);
-                      setSelectedImage(null);
-                      setFormData({
-                        name: '',
-                        age: '',
-                        gender: '',
-                        symptoms: ''
-                      });
-                    }}
-                    className="btn-primary px-8 py-4 rounded-lg font-semibold transition-all duration-300"
-                  >
-                    Start New Analysis
-                  </button>
-                </div>
               </div>
-            )}
-          </div>
+              <h3 className="text-lg font-bold text-slate-100 mb-2">
+                {feature.title}
+              </h3>
+              <p className="text-slate-400 text-sm">
+                {feature.description}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Important Notice */}
-      <section className="disclaimer-box animate-fadeInUp py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-amber-900/20 via-transparent to-amber-900/20 border-t border-amber-700/30">
+      {/* ANALYSIS SECTION */}
+      <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="card-dark p-8 border-amber-700/30 bg-amber-950/30">
-            <div className="flex items-start space-x-4">
-              <Shield className="h-7 w-7 text-amber-400 flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="font-bold text-amber-300 mb-3 text-lg">Medical Disclaimer</h3>
-                <p className="text-amber-200/80 text-sm leading-relaxed">
-                  This AI-powered brain tumor detection system is designed for screening and educational purposes only.
-                  It should not be used as a substitute for professional medical diagnosis, treatment, or advice.
-                  Always consult with qualified healthcare professionals for proper medical evaluation and treatment decisions.
-                  The system provides probability-based assessments and should be used as a supplementary tool alongside clinical expertise.
-                </p>
-              </div>
+          {!results ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              <ImageUpload
+                onImageSelect={handleImageSelect}
+                selectedImage={selectedImage}
+                onClear={handleImageClear}
+              />
+
+              <PatientForm
+                formData={formData}
+                onChange={handleFormChange}
+                onSubmit={handleAnalyze}
+                isLoading={isLoading}
+              />
+            </div>
+          ) : (
+            <ResultsDisplay
+              results={results}
+              onDownloadReport={handleDownloadReport}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* DISCLAIMER */}
+      <section className="py-16 px-4 border-t border-amber-700/30">
+        <div className="max-w-4xl mx-auto">
+          <div className="card-dark p-8 bg-amber-950/30">
+            <div className="flex space-x-4">
+              <Shield className="h-7 w-7 text-amber-400" />
+              <p className="text-amber-200 text-sm">
+                This system is for educational purposes only and is not a
+                substitute for professional medical advice.
+              </p>
             </div>
           </div>
         </div>

@@ -60,7 +60,6 @@ const Chatbot = () => {
 
       setMessages(prev => [...prev, botMessage]);
     } catch (error) {
-      console.error('Chat error:', error);
       toast.error('Failed to get response. Please try again.');
 
       const errorMessage = {

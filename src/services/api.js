@@ -14,11 +14,9 @@ const api = axios.create({
 // Request interceptor
 api.interceptors.request.use(
   (config) => {
-    console.log(`API Request: ${config.method?.toUpperCase()} ${config.url}`);
     return config;
   },
   (error) => {
-    console.error('API Request Error:', error);
     return Promise.reject(error);
   }
 );
@@ -26,16 +24,13 @@ api.interceptors.request.use(
 // Response interceptor
 api.interceptors.response.use(
   (response) => {
-    console.log(`API Response: ${response.status} ${response.config.url}`);
     return response;
   },
   (error) => {
-    console.error('API Response Error:', error);
     
     if (error.response) {
       // Server responded with error status
       const { status, data } = error.response;
-      console.error(`Server Error ${status}:`, data);
       
       switch (status) {
         case 400:
@@ -53,11 +48,9 @@ api.interceptors.response.use(
       }
     } else if (error.request) {
       // Network error
-      console.error('Network Error:', error.request);
       throw new Error('Network error. Please check your connection and try again.');
     } else {
       // Other error
-      console.error('Unknown Error:', error.message);
       throw new Error(error.message || 'An unexpected error occurred');
     }
   }
@@ -84,9 +77,6 @@ export const apiService = {
       formData.append('gender', patientData.gender);
       formData.append('symptoms', patientData.symptoms || 'Not specified');
 
-      console.log('Uploading file:', imageFile.name, 'Size:', imageFile.size, 'bytes');
-      console.log('Patient data:', patientData);
-
       const response = await api.post('/prediction', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -96,7 +86,6 @@ export const apiService = {
 
       return response.data;
     } catch (error) {
-      console.error('Brain scan analysis error:', error);
       throw error;
     }
   },
@@ -104,8 +93,6 @@ export const apiService = {
   // Download report
   downloadReport: async (filename) => {
     try {
-      console.log('Downloading report:', filename);
-      
       const response = await api.get(`/report/${filename}`, {
         responseType: 'blob',
         timeout: 30000, // 30 seconds for download
@@ -124,7 +111,6 @@ export const apiService = {
 
       return true;
     } catch (error) {
-      console.error('Report download error:', error);
       throw error;
     }
   },
@@ -136,8 +122,6 @@ export const apiService = {
       formData.append('message', message);
       formData.append('session_id', sessionId);
 
-      console.log('Sending chat message:', message);
-
       const response = await api.post('/chat', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -147,7 +131,6 @@ export const apiService = {
 
       return response.data;
     } catch (error) {
-      console.error('Chat error:', error);
       throw error;
     }
   },
@@ -158,7 +141,6 @@ export const apiService = {
       const response = await api.get('/');
       return response.data;
     } catch (error) {
-      console.error('Server info error:', error);
       throw error;
     }
   }
@@ -170,7 +152,6 @@ export const checkApiAvailability = async () => {
     await apiService.healthCheck();
     return true;
   } catch (error) {
-    console.error('API not available:', error);
     return false;
   }
 };
