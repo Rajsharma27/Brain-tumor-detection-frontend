@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, Github, Linkedin, Globe } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Chatbot from '../components/Chatbot';
+import gsap from 'gsap';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +12,49 @@ const Contact = () => {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Hero
+      gsap.from(".hero-content", {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+
+      // Contact Form
+      gsap.from(".contact-form", {
+        x: -20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        delay: 0.2
+      });
+
+      // Contact Info
+      gsap.from(".contact-info", {
+        x: 20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        delay: 0.4
+      });
+
+      // FAQ
+      gsap.from(".faq-section", {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        delay: 0.6
+      });
+
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -93,16 +136,11 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
       {/* Hero Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
+          <div className="hero-content opacity-0 text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
               Get In{' '}
               <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
@@ -110,22 +148,17 @@ const Contact = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Have questions about our AI brain tumor detection system? We're here to help! 
+              Have questions about our AI brain tumor detection system? We're here to help!
               Reach out to us for support, collaboration, or general inquiries.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-white rounded-xl shadow-lg p-8"
-          >
+          <div className="contact-form opacity-0 bg-white rounded-xl shadow-lg p-8">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Send us a message</h2>
               <p className="text-gray-600">We'll respond within 24 hours</p>
@@ -201,11 +234,10 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full px-6 py-3 rounded-lg font-medium text-white transition-all duration-300 ${
-                  isSubmitting
+                className={`w-full px-6 py-3 rounded-lg font-medium text-white transition-all duration-300 ${isSubmitting
                     ? 'bg-gray-400 cursor-not-allowed'
                     : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl'
-                }`}
+                  }`}
               >
                 {isSubmitting ? (
                   <div className="flex items-center justify-center space-x-2">
@@ -220,17 +252,12 @@ const Contact = () => {
                 )}
               </button>
             </form>
-          </motion.div>
+          </div>
 
           {/* Contact Information & FAQ */}
           <div className="space-y-8">
             {/* Contact Information */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="bg-white rounded-xl shadow-lg p-8"
-            >
+            <div className="contact-info opacity-0 bg-white rounded-xl shadow-lg p-8">
               <h3 className="text-xl font-bold text-gray-900 mb-6">Contact Information</h3>
               <div className="space-y-4">
                 {contactInfo.map((item, index) => (
@@ -249,34 +276,24 @@ const Contact = () => {
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Quick Response */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 p-6"
-            >
+            <div className="contact-info opacity-0 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 p-6">
               <div className="flex items-center space-x-3 mb-4">
                 <CheckCircle className="h-6 w-6 text-green-600" />
                 <h3 className="font-semibold text-green-900">Quick Response</h3>
               </div>
               <p className="text-green-800 text-sm">
-                We typically respond to all inquiries within 24 hours. For urgent technical issues, 
+                We typically respond to all inquiries within 24 hours. For urgent technical issues,
                 please include "URGENT" in your subject line.
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* FAQ Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-16"
-        >
+        <div className="faq-section opacity-0 mt-16">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
@@ -286,19 +303,16 @@ const Contact = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {faqs.map((faq, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.0 + index * 0.1 }}
                 className="bg-white rounded-lg p-6 shadow-sm border border-gray-100"
               >
                 <h3 className="font-semibold text-gray-900 mb-3">{faq.question}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{faq.answer}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Chatbot */}
