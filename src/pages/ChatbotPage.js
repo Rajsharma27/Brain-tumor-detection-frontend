@@ -97,20 +97,20 @@ const ChatbotPage = () => {
   };
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div ref={containerRef} className="relative z-10 min-h-screen">
       {/* Hero Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-blue-900/5 to-transparent">
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <div className="hero-content animate-fadeInUp text-center mb-8">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mb-6 animate-float shadow-lg shadow-blue-500/50">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-violet-400 to-pink-400 rounded-[28px] mb-6 animate-float shadow-lg shadow-fuchsia-300/40">
               <MessageSquare className="h-10 w-10 text-white" />
             </div>
             <h1 className="text-5xl md:text-6xl font-black mb-4 leading-tight" style={{ fontFamily: "'Space Grotesk'" }}>
               <span className="gradient-text">AI Medical</span>
               <br />
-              <span className="text-slate-100">Assistant</span>
+              <span className="text-[#edf7fb]">Assistant</span>
             </h1>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-[#77738f] max-w-2xl mx-auto leading-relaxed">
               Get instant answers to your brain tumor and medical questions from our AI-powered assistant.
               Ask about symptoms, treatments, diagnosis, or general health information.
             </p>
@@ -123,20 +123,20 @@ const ChatbotPage = () => {
         <div className="max-w-4xl mx-auto">
           <div className="chat-card card-dark overflow-hidden shadow-2xl shadow-blue-900/30">
             {/* Chat Header */}
-            <div className="bg-gradient-to-r from-blue-600/80 to-purple-600/80 backdrop-blur-xl px-8 py-6 border-b border-blue-500/20">
+            <div className="bg-white/55 backdrop-blur-xl px-8 py-6 border-b border-white/70">
               <div className="flex items-center space-x-4">
-                <div className="p-3 bg-blue-500/20 rounded-lg">
-                  <Bot className="h-6 w-6 text-blue-300" />
+                  <div className="p-3 bg-fuchsia-200/45 rounded-xl">
+                  <Bot className="h-6 w-6 text-[#9b63b5]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-100" style={{ fontFamily: "'Space Grotesk'" }}>AI Medical Assistant</h3>
-                  <p className="text-blue-200/70 text-sm">Powered by advanced medical knowledge</p>
+                  <h3 className="text-lg font-bold text-[#edf7fb]" style={{ fontFamily: "'Space Grotesk'" }}>AI Medical Assistant</h3>
+                  <p className="text-[#a6b9c8] text-sm">Powered by advanced medical knowledge</p>
                 </div>
               </div>
             </div>
 
             {/* Messages Container */}
-            <div className="h-96 overflow-y-auto p-6 space-y-4 chat-container bg-slate-900/50">
+            <div className="h-96 overflow-y-auto p-6 space-y-4 chat-container bg-white/18">
               {messages.map((message, index) => (
                 <div
                   key={index}
@@ -186,27 +186,27 @@ const ChatbotPage = () => {
             </div>
 
             {/* Input Area */}
-            <div className="border-t border-slate-700/50 p-6 bg-slate-800/50 backdrop-blur-sm">
+            <div className="border-t border-white/70 p-6 bg-white/35 backdrop-blur-sm">
               <div className="flex space-x-4">
                 <textarea
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about brain tumors, symptoms, treatments..."
-                  className="flex-1 px-4 py-3 border border-slate-600 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm bg-slate-700 text-slate-100"
+                  className="glass-input px-4 py-3 resize-none text-sm"
                   rows={2}
                   disabled={isLoading}
                 />
                 <button
                   onClick={handleSendMessage}
                   disabled={!inputMessage.trim() || isLoading}
-                  className="btn-primary px-6 py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2 font-medium"
+                  className="soft-button px-6 py-3 rounded-xl text-white disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2 font-medium"
                 >
                   <Send className="h-4 w-4" />
                   <span className="hidden sm:inline">Send</span>
                 </button>
               </div>
-              <p className="text-xs text-slate-400 mt-3">
+              <p className="text-xs text-[#8a849b] mt-3">
                 Press Enter to send • AI responses are for information only • Always consult healthcare professionals
               </p>
             </div>
@@ -214,13 +214,13 @@ const ChatbotPage = () => {
 
           {/* Suggested Questions */}
           <div className="suggested-questions animate-slideInUp mt-12">
-            <h3 className="text-2xl font-black text-slate-100 mb-6" style={{ fontFamily: "'Space Grotesk'" }}>Suggested Questions</h3>
+            <h3 className="text-2xl font-black text-[#edf7fb] mb-6" style={{ fontFamily: "'Space Grotesk'" }}>Suggested Questions</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
               {suggestedQuestions.map((question, index) => (
                 <button
                   key={index}
                   onClick={() => handleSuggestedQuestion(question)}
-                  className="p-4 text-left text-sm card-dark text-slate-300 hover:text-slate-100 transition-all duration-300 transform hover:scale-105"
+                  className="p-4 text-left text-sm card-dark text-[#655e7b] hover:text-[#40385f] transition-all duration-300 transform hover:scale-105"
                 >
                   {question}
                 </button>

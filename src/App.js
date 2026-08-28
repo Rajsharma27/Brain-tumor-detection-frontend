@@ -8,7 +8,21 @@ import ChatbotPage from './pages/ChatbotPage';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+      <div
+        className="app-shell"
+        style={{
+          backgroundImage: `
+            linear-gradient(
+              rgba(5, 13, 30, 0.42),
+              rgba(5, 13, 30, 0.42)
+            ),
+            url(${process.env.PUBLIC_URL}/brain-neural-bg.png)
+          `,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed'
+        }}
+      >
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -21,7 +35,7 @@ function App() {
             style: {
               background: '#1e293b',
               color: '#f1f5f9',
-              fontFamily: 'Inter',
+              fontFamily: 'Manrope',
               borderRadius: '8px',
               border: '1px solid #475569',
             },

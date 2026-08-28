@@ -58,7 +58,7 @@ const ImageUpload = ({ onImageSelect, selectedImage, onClear }) => {
     } else if (isDragActive) {
       baseClass += 'active border-blue-400 bg-blue-50';
     } else {
-      baseClass += 'border-gray-300 hover:border-blue-400 hover:bg-gray-50';
+      baseClass += 'border-white/80 hover:border-[#b98bd1] hover:bg-white/55';
     }
     
     return baseClass;
@@ -67,20 +67,20 @@ const ImageUpload = ({ onImageSelect, selectedImage, onClear }) => {
   if (preview || selectedImage) {
     return (
       <div className="relative">
-        <div className="border-2 border-gray-200 rounded-lg overflow-hidden">
+        <div className="border border-white rounded-2xl overflow-hidden bg-white/40 shadow-inner">
           <img 
             src={preview || selectedImage} 
             alt="MRI Scan Preview" 
-            className="w-full h-64 object-contain bg-gray-50"
+            className="w-full h-72 object-contain bg-white/35"
           />
         </div>
         <button
           onClick={handleClear}
-          className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+          className="absolute top-3 right-3 p-2 bg-[#ce78a9] text-white rounded-full hover:bg-[#b85c91] transition-colors shadow-lg"
         >
           <X className="h-4 w-4" />
         </button>
-        <p className="mt-2 text-sm text-gray-600 text-center">
+        <p className="mt-3 text-sm text-[#77738f] text-center truncate">
           {selectedImage?.name || 'MRI scan uploaded'}
         </p>
       </div>
@@ -91,22 +91,22 @@ const ImageUpload = ({ onImageSelect, selectedImage, onClear }) => {
     <div {...getRootProps()} className={getDropzoneClass()}>
       <input {...getInputProps()} />
       <div className="space-y-4">
-        <div className="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+        <div className="mx-auto w-20 h-20 bg-white/65 border border-white rounded-[26px] flex items-center justify-center shadow-sm">
           {isDragActive ? (
             <Upload className="h-8 w-8 text-blue-500 animate-bounce" />
           ) : (
-            <Image className="h-8 w-8 text-gray-400" />
+            <Image className="h-8 w-8 text-[#a47dbd]" />
           )}
         </div>
         
         <div>
-          <p className="text-lg font-medium text-gray-900">
+          <p className="text-lg font-semibold text-[#40385f]">
             {isDragActive ? 'Drop your MRI scan here' : 'Upload MRI Scan'}
           </p>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-[#77738f] mt-1">
             Drag & drop or click to select
           </p>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-xs text-[#9b96aa] mt-2">
             Supports PNG, JPG, JPEG, TIFF (max 10MB)
           </p>
         </div>
@@ -114,7 +114,7 @@ const ImageUpload = ({ onImageSelect, selectedImage, onClear }) => {
         <div className="flex items-center justify-center">
           <button
             type="button"
-            className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+            className="soft-button px-6 py-2.5 text-white rounded-xl transition-colors text-sm font-semibold"
           >
             Choose File
           </button>

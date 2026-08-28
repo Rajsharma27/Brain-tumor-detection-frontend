@@ -7,11 +7,11 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-5 text-left">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Patient Name */}
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="name" className="field-label">
             Patient Name *
           </label>
           <input
@@ -21,14 +21,14 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
             value={formData.name}
             onChange={onChange}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            className="glass-input px-4 py-3"
             placeholder="Enter patient's full name"
           />
         </div>
 
         {/* Age */}
         <div>
-          <label htmlFor="age" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="age" className="field-label">
             Age *
           </label>
           <input
@@ -40,14 +40,14 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
             required
             min="1"
             max="120"
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            className="glass-input px-4 py-3"
             placeholder="Enter age"
           />
         </div>
 
         {/* Gender */}
         <div>
-          <label htmlFor="gender" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="gender" className="field-label">
             Gender *
           </label>
           <select
@@ -56,7 +56,7 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
             value={formData.gender}
             onChange={onChange}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            className="glass-input px-4 py-3"
           >
             <option value="">Select gender</option>
             <option value="male">Male</option>
@@ -67,7 +67,7 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
 
         {/* Symptoms */}
         <div className="md:col-span-2">
-          <label htmlFor="symptoms" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="symptoms" className="field-label">
             Symptoms (Optional)
           </label>
           <textarea
@@ -76,7 +76,7 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
             value={formData.symptoms}
             onChange={onChange}
             rows={3}
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
+            className="glass-input px-4 py-3 resize-none"
             placeholder="Describe any symptoms or relevant medical history..."
           />
         </div>
@@ -87,10 +87,10 @@ const PatientForm = ({ formData, onChange, onSubmit, isLoading }) => {
         <button
           type="submit"
           disabled={isLoading || !formData.name || !formData.age || !formData.gender}
-          className={`px-8 py-3 rounded-md font-medium text-white transition-all duration-300 ${
+          className={`soft-button px-8 py-3 rounded-xl font-semibold text-white transition-all duration-300 ${
             isLoading || !formData.name || !formData.age || !formData.gender
-              ? 'bg-gray-400 cursor-not-allowed'
-              : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5'
+              ? 'bg-[#b9b2c5] cursor-not-allowed shadow-none'
+              : 'hover:-translate-y-0.5'
           }`}
         >
           {isLoading ? (
